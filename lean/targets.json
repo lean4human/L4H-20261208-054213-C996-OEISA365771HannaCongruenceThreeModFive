@@ -24,6 +24,30 @@
           "value": "这条蕴含把余数非零的正下标限制在由五进制数字定义的集合及其平移内，因而把卡特兰数与二项式系数乘积的整除性同下标的数字结构联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "a(0) = 1 is the initial term. n = 1 is exceptional because 1−1 = 5·0 and zero belongs to A033042.",
+        "correspondence": {
+          "conclusion": "For every such n, the sequence term is divisible by five.",
+          "correspondence": "Both languages, the frozen manuscript and the two copies of Target.lean agree on the formula, positivity, excluded cases, and remainder. The official Lean file matches the publication request bytewise.",
+          "definitions": "The sequence is the product of the Catalan quotient and the second binomial coefficient. The exception set consists of five times the A033042 values, including zero.",
+          "hypotheses": "n is positive and both n and n−1 are outside the exception set.",
+          "reviewer": "site-review-Jsj2x-dY50EZyPh9SLtwuYo1ggE2UTCkoP9eOd0VzkQ",
+          "scope": "This target covers all of Conjecture (3). Conjectures (1) and (2) concern the positive-m cases at 5m and 5m+1 and have separate permanent identifiers.",
+          "source_statement": "OEIS A365771 revision 23, Name and Comments (3). Revision 2 adds the three conjectures under Paul D. Hanna’s name. A033042 revision 92 supplies the digit set and offset."
+        },
+        "dependencies": "The official target uses Mathlib Nat.choose and Nat.digits. The exact proof uses HannaA365771Zero.result from the pinned TrureTuring source compiled independently with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0.",
+        "domains": "n and m are natural numbers. The target requires 0 < n and the auxiliary sequence values include zero.",
+        "evidence": {
+          "audit_sha256": "3aeb17a63e505063f9b40abcd3c8ef6053f1dff68477d5c965f16a61390c9a2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae47774948e5f2d9f6ff6e964a402a2e853ee1d4d21c4a7ba21062e0a5771a1e"
+        },
+        "nonvacuity": "n = 2 is eligible and a(2) = 20.",
+        "preparer": "site-publication-d19ca4cf93a332bc89201fa7986b7e6f8a0ff8d1",
+        "reviewer": "site-review-Jsj2x-dY50EZyPh9SLtwuYo1ggE2UTCkoP9eOd0VzkQ",
+        "source_sha256": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2",
+        "target_digest": "f7f30147ce6cae96b6c64e0c2b6eb8af342cca3a0b971dae097cb8d6d4d01f50"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d19ca4cf93a332bc89201fa7986b7e6f8a0ff8d1",
         "sha256": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7f30147ce6cae96b6c64e0c2b6eb8af342cca3a0b971dae097cb8d6d4d01f50"
     }
   }

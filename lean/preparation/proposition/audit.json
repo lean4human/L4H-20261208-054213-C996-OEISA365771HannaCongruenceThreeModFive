@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty sum gives zero. Lean checks that m = 0 makes n = 1 exceptional.",
+      "clause": "a033042-exceptions",
+      "conclusion": "The target tests membership in E by a witness m with n = 5m or n−1 = 5m.",
+      "definitions": "Digits zero and one are exactly the coefficients of a sum of distinct powers of five. Multiplication by five gives E.",
+      "dependencies": "Mathlib Nat.digits in base five. Its empty digit list at zero satisfies the bound.",
+      "hypotheses": "The base is five and the allowed digits are zero and one. No positivity condition is imposed on m.",
+      "nonvacuity": "Zero and one both belong to A033042, giving exceptional values 0 and 5 in E.",
+      "quantifiers": "Every value of the zero-offset A033042 is represented by a natural m satisfying the digit predicate.",
+      "scope_and_credit": "Clark Kimberling’s A033042 revision 92, Name, Comments, Sequence and Offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean computes a(0) = 1, matching the source initial term. It also computes a(1) = 2 and a(2) = 20.",
+      "clause": "a365771-definition",
+      "conclusion": "Lean natural-number division gives the exact quotient because 2n+1 divides the numerator.",
+      "definitions": "The first quotient is the integer Catalan number. Both binomial coefficients have the exact source arguments.",
+      "dependencies": "Mathlib Nat.choose. An independent Lean check proves the numerator divisible by the denominator at every n.",
+      "hypotheses": "For n > 0, the term 3n−1 is nonnegative and 2n+1 is positive.",
+      "nonvacuity": "The sequence is defined at every natural n, including the first index and every positive index.",
+      "quantifiers": "The source lists the sequence from index zero. The displayed binomial product applies at every positive n.",
+      "scope_and_credit": "Paul D. Hanna’s A365771 revision 23, Name and the initial sequence terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 is outside the quantified range. n = 1 has an exceptional witness m = 0.",
+      "clause": "divisibility-claim",
+      "conclusion": "Under those hypotheses a(n) has remainder zero modulo five, in the direction stated by Hanna.",
+      "definitions": "A negated existential with a disjunction expresses the two simultaneous exclusions.",
+      "dependencies": "The pinned result uses the shared digits_step and residue_classification. Lean verifies definitional equality with the frozen target and the proof uses the three standard axioms.",
+      "hypotheses": "The sole conditions on n are positivity and the two exclusions. Subtraction by one agrees with integer subtraction at positive n.",
+      "nonvacuity": "n = 2 is eligible since neither 2 nor 1 is a multiple of five, and a(2) = 20.",
+      "quantifiers": "Universal over every positive integer n. The existential in the excluded case allows all m in A033042.",
+      "scope_and_credit": "Paul D. Hanna, A365771 revision 23, Comments (3). Clauses (1) and (2) are separate registered targets with m > 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae47774948e5f2d9f6ff6e964a402a2e853ee1d4d21c4a7ba21062e0a5771a1e",
+  "repository": "lean4human/L4H-20261208-054213-C996-OEISA365771HannaCongruenceThreeModFive",
+  "reviewer_operation": "site-review-Jsj2x-dY50EZyPh9SLtwuYo1ggE2UTCkoP9eOd0VzkQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS revision 2 records Hanna adding all three conjectures, and revision 23 preserves the full third clause. A033042 has offset zero and consists of exactly the nonnegative sums of distinct powers of five. This identifies the entire exception set, including the witness at n=1. The source formula and the initial term agree with both translations and with the exact natural-number definition. All positive n are quantified and the remainder is zero under exactly the source exclusions. The registered sibling targets are cases at 5m and 5m+1 for positive m. The formal proof has been independently compiled from the official frozen target and pinned upstream source. Lean checks definitional equality and reports propext, Classical.choice and Quot.sound.",
+  "source_digest": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2",
+  "target_id": "proposition"
+}
