@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(S\\) be the set of nonnegative integers whose base-five digits are all \\(0\\) or \\(1\\). These are the values of OEIS A033042. The empty sum of powers of five gives \\(0 \\in S\\). Write\n$$\nE=\\{5m\\mid m\\in S\\}.\n$$",
+      "id": "a033042-exceptions",
+      "lean_fragment": "∀ d ∈ Nat.digits 5 m, d ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(n\\ge 1\\), define\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\binom{3n-1}{n}.\n$$\nSet \\(a(0)=1\\), the initial term of OEIS A365771.",
+      "id": "a365771-definition",
+      "lean_fragment": "(Nat.choose (2 * n + 1) n / (2 * n + 1)) * Nat.choose (3 * n - 1) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer \\(n\\) with \\(n\\notin E\\) and \\(n-1\\notin E\\),\n$$\na(n)\\equiv 0\\pmod{5}.\n$$",
+      "id": "divisibility-claim",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    (¬ ∃ m : ℕ, A365771Zero.inA033042 m ∧ (n = 5 * m ∨ n - 1 = 5 * m)) →\n    A365771Zero.a n % 5 = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d19ca4cf93a332bc89201fa7986b7e6f8a0ff8d1",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full divisibility implication for every positive n outside both exceptional forms, with zero included among the multipliers.",
+      "credit": "Paul D. Hanna added all three conjectures in OEIS A365771 revision 2 on October 10, 2023. The source is revision 23, Name and Comments (3). Clark Kimberling is credited for A033042. TrureTuring issue #18658 records the written proof by its Claude Code orchestrator, posted by ElonSG. TrureTuring PR #22417 records the formalization. The complete Lean result is D5.S1.Recurrence.Residue.HannaA365771Zero.result at 6a75e45ffa17e072af804ba14016546336421869.",
+      "motivation": "Relate divisibility of a Catalan–binomial product to the base-five digits of its index.",
+      "statement": "Let \\(S\\) be the set of nonnegative integers whose base-five digits are all \\(0\\) or \\(1\\). These are the values of OEIS A033042. The empty sum of powers of five gives \\(0 \\in S\\). Write\n$$\nE=\\{5m\\mid m\\in S\\}.\n$$\n\nFor \\(n\\ge 1\\), define\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\binom{3n-1}{n}.\n$$\nSet \\(a(0)=1\\), the initial term of OEIS A365771.\n\nProve that for every positive integer \\(n\\) with \\(n\\notin E\\) and \\(n-1\\notin E\\),\n$$\na(n)\\equiv 0\\pmod{5}.\n$$",
+      "title": "Hanna’s OEIS A365771 Conjecture (3) on divisibility by 5"
+    },
+    "zh": {
+      "contribution": "题面保留两类例外及包含零的乘数范围，给出原猜想对所有其余正下标的整除结论。",
+      "credit": "Paul D. Hanna 于 2023 年 10 月 10 日在 OEIS A365771 第 2 版加入三条猜想。原题见第 23 版名称及注释第 (3) 条。辅助数列 A033042 署名 Clark Kimberling。TrureTuring 议题 #18658 记载该项目 Claude Code 编排者的书面证明，由 ElonSG 发布。形式化见 TrureTuring PR #22417，完整 Lean 声明为固定提交 6a75e45ffa17e072af804ba14016546336421869 的 D5.S1.Recurrence.Residue.HannaA365771Zero.result。",
+      "motivation": "用下标的五进制数字描述卡特兰数与二项式系数乘积的整除性。",
+      "statement": "设 \\(S\\) 为五进制各位数字均为 \\(0\\) 或 \\(1\\) 的非负整数集合，也就是 OEIS A033042 的取值集合。五的幂的空和给出 \\(0 \\in S\\)。令\n$$\nE=\\{5m\\mid m\\in S\\}.\n$$\n\n对 \\(n\\ge 1\\)，定义\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\binom{3n-1}{n}.\n$$\n令 \\(a(0)=1\\)，即 OEIS A365771 的首项。\n\n证明对每个正整数 \\(n\\)，若 \\(n\\notin E\\) 且 \\(n-1\\notin E\\)，则有\n$$\na(n)\\equiv 0\\pmod{5}.\n$$",
+      "title": "Hanna 关于 OEIS A365771 中被 5 整除的项的猜想 (3)"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-054213-C996-OEISA365771HannaCongruenceThreeModFive",
+  "review_scope": {
+    "boundary_cases": "a(0) = 1 is the initial term. n = 1 is exceptional because 1−1 = 5·0 and zero belongs to A033042.",
+    "correspondence": {
+      "conclusion": "For every such n, the sequence term is divisible by five.",
+      "correspondence": "Both languages, the frozen manuscript and the two copies of Target.lean agree on the formula, positivity, excluded cases, and remainder. The official Lean file matches the publication request bytewise.",
+      "definitions": "The sequence is the product of the Catalan quotient and the second binomial coefficient. The exception set consists of five times the A033042 values, including zero.",
+      "hypotheses": "n is positive and both n and n−1 are outside the exception set.",
+      "reviewer": "site-review-Jsj2x-dY50EZyPh9SLtwuYo1ggE2UTCkoP9eOd0VzkQ",
+      "scope": "This target covers all of Conjecture (3). Conjectures (1) and (2) concern the positive-m cases at 5m and 5m+1 and have separate permanent identifiers.",
+      "source_statement": "OEIS A365771 revision 23, Name and Comments (3). Revision 2 adds the three conjectures under Paul D. Hanna’s name. A033042 revision 92 supplies the digit set and offset."
+    },
+    "dependencies": "The official target uses Mathlib Nat.choose and Nat.digits. The exact proof uses HannaA365771Zero.result from the pinned TrureTuring source compiled independently with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0.",
+    "domains": "n and m are natural numbers. The target requires 0 < n and the auxiliary sequence values include zero.",
+    "nonvacuity": "n = 2 is eligible and a(2) = 20.",
+    "preparer": "site-publication-d19ca4cf93a332bc89201fa7986b7e6f8a0ff8d1",
+    "reviewer": "site-review-Jsj2x-dY50EZyPh9SLtwuYo1ggE2UTCkoP9eOd0VzkQ",
+    "source_sha256": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2",
+    "target_digest": "f7f30147ce6cae96b6c64e0c2b6eb8af342cca3a0b971dae097cb8d6d4d01f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A365771, %C (Comments), Conjecture (3), and %N (Name), the sequence definition. Paul D. Hanna added the conjecture in revision 2 on October 10, 2023.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna introduced the conjecture in OEIS A365771 on October 10, 2023. The TrureTuring project proved it in Lean as D5.S1.Recurrence.Residue.HannaA365771Zero.result at commit 6a75e45ffa17e072af804ba14016546336421869. The proof uses the Lucas congruence to classify the residues by the base-five digits.",
+    "revision": "d19ca4cf93a332bc89201fa7986b7e6f8a0ff8d1",
+    "sha256": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2"
+  },
+  "source_digest": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2",
+  "sources": {
+    "README.md": {
+      "sha256": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Nat.Digits.Defs\n\n/-- OEIS A365771, with natural-number binomial coefficients and exact Catalan division. -/\ndef A365771Zero.a (n : ℕ) : ℕ :=\n  (Nat.choose (2 * n + 1) n / (2 * n + 1)) * Nat.choose (3 * n - 1) n\n\n/-- The values of A033042 have only digits 0 and 1 in base five, including zero. -/\ndef A365771Zero.inA033042 (m : ℕ) : Prop :=\n  ∀ d ∈ Nat.digits 5 m, d ≤ 1\n\n/-- OEIS A365771, Conjecture (3). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (¬ ∃ m : ℕ, A365771Zero.inA033042 m ∧ (n = 5 * m ∨ n - 1 = 5 * m)) →\n    A365771Zero.a n % 5 = 0\n",
+    "state": "preparing",
+    "target_digest": "f7f30147ce6cae96b6c64e0c2b6eb8af342cca3a0b971dae097cb8d6d4d01f50"
+  },
+  "target_id": "proposition"
+}
