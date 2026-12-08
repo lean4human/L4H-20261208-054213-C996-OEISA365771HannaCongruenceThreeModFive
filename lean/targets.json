@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-054213-C996-OEISA365771HannaCongruenceThreeModFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(S\\) be the set of nonnegative integers whose base-five digits are all \\(0\\) or \\(1\\). These are the values of OEIS A033042. The empty sum of powers of five gives \\(0 \\in S\\). Write\n$$\nE=\\{5m\\mid m\\in S\\}.\n$$\n\nFor \\(n\\ge 1\\), define\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\binom{3n-1}{n}.\n$$\nSet \\(a(0)=1\\), the initial term of OEIS A365771.\n\nProve that for every positive integer \\(n\\) with \\(n\\notin E\\) and \\(n-1\\notin E\\),\n$$\na(n)\\equiv 0\\pmod{5}.\n$$",
+          "title": "Hanna’s OEIS A365771 Conjecture (3) on divisibility by 5",
+          "value": "The implication confines the positive indices with nonzero residue to a set defined by base-five digits and its translate by one. This connects divisibility of the Catalan–binomial product with the digit pattern of its index."
+        },
+        "zh": {
+          "statement": "设 \\(S\\) 为五进制各位数字均为 \\(0\\) 或 \\(1\\) 的非负整数集合，也就是 OEIS A033042 的取值集合。五的幂的空和给出 \\(0 \\in S\\)。令\n$$\nE=\\{5m\\mid m\\in S\\}.\n$$\n\n对 \\(n\\ge 1\\)，定义\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\binom{3n-1}{n}.\n$$\n令 \\(a(0)=1\\)，即 OEIS A365771 的首项。\n\n证明对每个正整数 \\(n\\)，若 \\(n\\notin E\\) 且 \\(n-1\\notin E\\)，则有\n$$\na(n)\\equiv 0\\pmod{5}.\n$$",
+          "title": "Hanna 关于 OEIS A365771 中被 5 整除的项的猜想 (3)",
+          "value": "这条蕴含把余数非零的正下标限制在由五进制数字定义的集合及其平移内，因而把卡特兰数与二项式系数乘积的整除性同下标的数字结构联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A365771, %C (Comments), Conjecture (3), and %N (Name), the sequence definition. Paul D. Hanna added the conjecture in revision 2 on October 10, 2023.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna introduced the conjecture in OEIS A365771 on October 10, 2023. The TrureTuring project proved it in Lean as D5.S1.Recurrence.Residue.HannaA365771Zero.result at commit 6a75e45ffa17e072af804ba14016546336421869. The proof uses the Lucas congruence to classify the residues by the base-five digits.",
+        "revision": "d19ca4cf93a332bc89201fa7986b7e6f8a0ff8d1",
+        "sha256": "23213b2a1dd13499be2f3b7ae5c60feba056fccf24bad28fdae6ab11c30a9ea2"
+      },
+      "state": "preparing",
+      "target_digest": "f7f30147ce6cae96b6c64e0c2b6eb8af342cca3a0b971dae097cb8d6d4d01f50"
+    }
+  }
 }
